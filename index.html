@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090914">
+  <meta name="description" content="PDFly offers free online PDF tools to merge, split, compress, rotate and convert PDF files.">
+  <title>PDFly — Free Online PDF Tools</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="nav container">
+    <a class="brand" href="#">
+      <img src="assets/logo.svg" alt="PDFly logo">
+      <span>PDF<span class="brand-accent">ly</span></span>
+    </a>
+
+    <nav>
+      <a href="#tools">Tools</a>
+      <a href="#features">Features</a>
+      <a href="#about">About</a>
+    </nav>
+
+    <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">☀</button>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO SECTION: NO CHARACTER OR ORBIT ANIMATION -->
+
+  <section class="hero container">
+    <div class="hero-badge">
+      <span></span>
+      SIMPLE. FAST. FREE.
+    </div>
+
+    <h1>
+      Your PDFs.<br>
+      <span>Perfectly handled.</span>
+    </h1>
+
+    <p>
+      Everything you need to work with PDF files.
+      Convert, merge, split and manage your documents
+      in one simple workspace.
+    </p>
+
+    <a class="primary-btn hero-button" href="#tools">
+      Explore PDF Tools <span>→</span>
+    </a>
+
+    <div class="hero-note">
+      ✦ Free to use &nbsp; · &nbsp; No account required
+    </div>
+  </section>
+
+  <!-- TOOLS -->
+
+  <section class="tools-section container" id="tools">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">YOUR WORKSPACE</span>
+        <h2>All PDF tools</h2>
+        <p>Choose a tool and get started.</p>
+      </div>
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input id="toolSearch" type="search" placeholder="Search tools...">
+      </div>
+    </div>
+
+    <div class="categories">
+      <button class="category active" data-category="all">All tools</button>
+      <button class="category" data-category="organize">Organize</button>
+      <button class="category" data-category="convert">Convert</button>
+      <button class="category" data-category="edit">Edit</button>
+    </div>
+
+    <div class="tool-grid" id="toolGrid">
+
+      <button class="tool-card" data-tool="merge" data-category="organize">
+        <span class="tool-icon purple">▤</span>
+        <strong>Merge PDF</strong>
+        <small>Combine multiple PDF files.</small>
+        <span class="card-arrow">↗</span>
+      </button>
+
+      <button class="tool-card" data-tool="split" data-category="organize">
+        <span class="tool-icon blue">⤢</span>
+        <strong>Split PDF</strong>
+        <small>Separate pages into files.</small>
+        <span class="card-arrow">↗</span>
+      </button>
+
+      <button class="tool-card" data-tool="compress" data-category="edit">
+        <span class="tool-icon green">⇣</span>
+        <strong>Compress PDF</strong>
+        <small>Reduce PDF file size.</small>
+        <span class="card-arrow">↗</span>
+      </button>
+
+      <button class="tool-card" data-tool="pdfjpg" data-category="convert">
+        <span class="tool-icon orange">▧</span>
+        <strong>PDF to JPG</strong>
+        <small>Convert pages into images.</small>
+        <span class="card-arrow">↗</span>
+      </button>
+
+      <button class="tool-card" data-tool="jpgpdf" data-category="convert">
+        <span class="tool-icon pink">▣</span>
+        <strong>JPG to PDF</strong>
+        <small>Create a PDF from images.</small>
+        <span class="card-arrow">↗</span>
+      </button>
+
+      <button class="tool-card" data-tool="rotate" data-category="edit">
+        <span class="tool-icon cyan">↻</span>
+        <strong>Rotate PDF</strong>
+        <small>Rotate PDF pages.</small>
+        <span class="card-arrow">↗</span>
+      </button>
+
+      <button class="tool-card" data-tool="text" data-category="convert">
+        <span class="tool-icon yellow">T</span>
+        <strong>PDF to Text</strong>
+        <small>Extract selectable text.</small>
+        <span class="card-arrow">↗</span>
+      </button>
+
+      <button class="tool-card" data-tool="extract" data-category="organize">
+        <span class="tool-icon violet">▥</span>
+        <strong>Extract Pages</strong>
+        <small>Save selected PDF pages.</small>
+        <span class="card-arrow">↗</span>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- WORKSPACE -->
+
+  <section class="workspace-section container" id="workspace">
+    <div class="workspace-card">
+
+      <div class="workspace-top">
+        <div>
+          <span class="eyebrow">PDF WORKSPACE</span>
+          <h2 id="workspaceTitle">Choose a PDF tool</h2>
+          <p id="workspaceDescription">
+            Select one of the tools above to begin.
+          </p>
+        </div>
+
+        <span class="secure-label">● Local processing</span>
+      </div>
+
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" hidden multiple accept=".pdf,.jpg,.jpeg,.png">
+
+        <div class="upload-icon">↑</div>
+        <h3>Drop your files here</h3>
+
+        <p>
+          or
+          <button id="browseBtn" class="text-btn">browse files</button>
+          from your device
+        </p>
+
+        <small>PDF, JPG, PNG · Maximum 100 MB per file</small>
+      </div>
+
+      <div id="fileList" class="file-list"></div>
+
+      <div id="extraOptions" class="extra-options"></div>
+
+      <div class="workspace-actions">
+        <button id="clearBtn" class="secondary-btn">Clear files</button>
+        <button id="processBtn" class="primary-btn" disabled>
+          Process files →
+        </button>
+      </div>
+
+      <div id="status" class="status" aria-live="polite"></div>
+
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+
+  <section class="features-section container" id="features">
+    <span class="eyebrow">WHY PDFLY</span>
+    <h2>Simple tools. Better workflow.</h2>
+
+    <div class="feature-grid">
+
+      <article class="feature-card">
+        <span>⚡</span>
+        <h3>Fast workflow</h3>
+        <p>
+          Simple tools designed to make everyday PDF tasks easier.
+        </p>
+      </article>
+
+      <article class="feature-card">
+        <span>🔒</span>
+        <h3>Privacy focused</h3>
+        <p>
+          Supported operations run directly in your browser.
+        </p>
+      </article>
+
+      <article class="feature-card">
+        <span>✦</span>
+        <h3>Free access</h3>
+        <p>
+          Use the available PDF tools without creating an account.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+
+  <section class="about-section container" id="about">
+    <div>
+      <span class="eyebrow">ABOUT PDFLY</span>
+      <h2>A simpler way to work with PDFs.</h2>
+    </div>
+
+    <p>
+      PDFly provides convenient browser-based tools for common
+      PDF tasks. Select a tool, add your files and process them
+      from your device.
+    </p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+
+    <a class="brand" href="#">
+      <img src="assets/logo.svg" alt="PDFly">
+      <span>PDF<span class="brand-accent">ly</span></span>
+    </a>
+
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="contact.html">Contact</a>
+    </div>
+
+    <small>© 2026 PDFly. All rights reserved.</small>
+  </div>
+</footer>
+
+<!-- DOWNLOAD NOTIFICATION -->
+
+<div class="download-overlay" id="downloadOverlay">
+  <div class="download-card">
+    <div class="success-icon">✓</div>
+    <h2>Your file is ready!</h2>
+    <p>Your browser download has been initiated.</p>
+    <button id="closeOverlay" class="primary-btn">Continue</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
